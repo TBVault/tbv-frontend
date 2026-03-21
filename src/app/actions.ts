@@ -2,6 +2,7 @@
 
 import { auth } from '@/auth';
 import { addBrowsingHistoryProtectedBrowsingHistoryTranscriptIdPost } from '@/api/generated/endpoints/default/default';
+import { customFetch } from '@/api/customFetch';
 
 /**
  * Server action to track a transcript view and revalidate the layout.
@@ -70,5 +71,39 @@ export async function getBrowsingHistory() {
   } catch (error) {
     console.error('Failed to fetch browsing history:', error);
     return { success: false, data: [] };
+  }
+}
+
+/**
+ * Server action to add a new user (Admin/VDA only).
+ */
+export async function addUser(name: string, email: string, role: string) {
+  const session = await auth();
+
+  if (!session?.idToken) {
+    return { success: false, message: 'Not authenticated' };
+  }
+
+  try {
+    const response = await customFetch<{ data: { success: boolean; message: string; user?: unknown }; status: number }>(
+      '/protected/admin/add_user',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: session.idToken.trim(),
+        },
+        body: JSON.stringify({ name, email, role }),
+        cache: 'no-store',
+      },
+    );
+
+    return { success: response.data.success, message: response.data.message };
+  } catch (error) {
+    const err = error as Error & { status?: number };
+    if (err.status === 403) {
+      return { success: false, message: 'You do not have permission to add users.' };
+    }
+    console.error('Failed to add user:', error);
+    return { success: false, message: 'Failed to add user. Please try again.' };
   }
 }

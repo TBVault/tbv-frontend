@@ -5,6 +5,7 @@ import { transcriptsProtectedTranscriptsGet, chatSessionsProtectedChatSessionsGe
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import MobilePageHeader from "@/components/MobilePageHeader";
+import AddUserForm from "@/components/AddUserForm";
 
 export default async function Home() {
   const session = await auth();
@@ -102,6 +103,7 @@ export default async function Home() {
   const userEmail = session.user?.email;
   const userRole = session.user?.role || 'Member';
   const userImage = session.user?.image;
+  const canManageUsers = userRole === 'Admin' || userRole === 'VDA';
 
   return (
     <div className="flex flex-col h-full">
@@ -236,6 +238,8 @@ export default async function Home() {
               Explore the complete archive with search and filtering capabilities.
             </p>
           </Link>
+
+          {canManageUsers && <AddUserForm />}
         </div>
       </div>
     </div>
