@@ -3,9 +3,9 @@
  * Handles base URL configuration and can be extended for auth headers.
  */
 
-const BACKEND_URL = typeof window !== 'undefined' 
-  ? '/api/proxy' 
-  : (process.env.NEXT_PUBLIC_BACKEND_URL ?? "");
+const BACKEND_URL = typeof window !== 'undefined'
+  ? '/api/proxy'
+  : (process.env.NEXT_PUBLIC_BACKEND_URL ?? '');
 
 /**
  * Custom fetch function that Orval uses for all API calls.
@@ -19,22 +19,30 @@ export const customFetch = async <T>(
 ): Promise<T> => {
   const fullUrl = `${BACKEND_URL}${url}`;
 
+  const rawHeaders = options?.headers as Record<string, string> | undefined;
+  const authHeader = rawHeaders?.['Authorization'];
+  const normalizedAuth =
+    authHeader && !authHeader.startsWith('Bearer ')
+      ? `Bearer ${authHeader}`
+      : authHeader;
+
   // Default to Next.js caching - can be overridden in options
   // Don't set next options if cache is explicitly set (they conflict)
   const fetchOptions: RequestInit = {
     ...options,
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       ...options?.headers,
+      ...(normalizedAuth ? { Authorization: normalizedAuth } : {}),
     },
   };
-  
+
   // Only add default next options if cache is not explicitly set
   if (!options?.cache) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (fetchOptions as any).next = options?.next || { revalidate: 60 };
   }
-  
+
   const response = await fetch(fullUrl, fetchOptions);
 
   if (!response.ok) {

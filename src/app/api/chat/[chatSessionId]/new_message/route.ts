@@ -8,23 +8,27 @@ export async function POST(
   try {
     const { chatSessionId } = await params;
     const body = await request.json();
-    
+
     // Get the authorization header from the request
     const authHeader = request.headers.get('authorization');
-    
+
     if (!authHeader) {
       return new Response('Unauthorized', { status: 401 });
     }
 
     // Construct the backend URL
     const backendUrl = getFullUrl(`/protected/chat_session/${chatSessionId}/new_message`);
-    
+
+    const normalizedAuth = authHeader.startsWith('Bearer ')
+      ? authHeader
+      : `Bearer ${authHeader}`;
+
     // Forward the request to the backend
     const backendResponse = await fetch(backendUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': authHeader,
+        'Authorization': normalizedAuth,
       },
       body: JSON.stringify(body),
     });
@@ -61,4 +65,3 @@ export async function POST(
     );
   }
 }
-

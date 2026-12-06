@@ -38,7 +38,7 @@ export default function AddUserForm() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="group w-full bg-gradient-to-br from-emerald-600/20 to-emerald-700/10 hover:from-emerald-600/30 hover:to-emerald-700/20 border border-emerald-500/20 hover:border-emerald-500/40 rounded-xl p-6 transition-all text-left"
+        className="group w-full border border-border hover:border-emerald-500/40 rounded-xl p-6 transition-all text-left"
       >
         <div className="flex items-center gap-4 mb-4">
           <div className="w-10 h-10 rounded-lg bg-emerald-500 flex items-center justify-center">
@@ -58,7 +58,7 @@ export default function AddUserForm() {
   }
 
   return (
-    <div className="bg-background-elevated rounded-2xl border border-border p-6">
+    <div className="sm:col-span-2 border border-border rounded-xl p-6">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
           <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
