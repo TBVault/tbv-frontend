@@ -24,8 +24,8 @@ export default function GatedPage({ title, description, showSignInButton = true 
           <>
             <div className="bg-background-elevated rounded-xl border border-border p-8 mb-6">
               <form action={async () => {
-                "use server";
-                await signIn("oidc");
+                'use server';
+                await signIn('oidc');
               }}>
                 <button
                   type="submit"

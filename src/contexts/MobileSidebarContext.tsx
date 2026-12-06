@@ -12,7 +12,7 @@ const MobileSidebarContext = createContext<MobileSidebarContextValue | null>(nul
 
 export function MobileSidebarProvider({ children }: { children: ReactNode }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  
+
   const toggleMobileSidebar = useCallback(() => {
     setIsMobileOpen(prev => !prev);
   }, []);
@@ -31,4 +31,3 @@ export function useMobileSidebar() {
   }
   return context;
 }
-

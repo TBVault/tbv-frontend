@@ -1,6 +1,6 @@
 /**
  * Cache revalidation utilities for Next.js
- * 
+ *
  * These functions can be used to manually revalidate cached data
  * when content is updated (e.g., after creating/updating transcripts)
  */

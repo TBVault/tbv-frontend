@@ -5,4 +5,3 @@ export { ChatObjectRenderer } from './ChatObjectRenderer';
 export { SourcesSection } from './SourcesSection';
 export { formatTimestamp, extractCitations } from './utils';
 export type { ChatMessagesProps, TranscriptOverlayProps, CitationMetadata } from './types';
-

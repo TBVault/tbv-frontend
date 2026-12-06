@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
       }
 
       const html = await response.text();
-      
+
       // Extract title from HTML
       const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
       const title = titleMatch ? titleMatch[1].trim() : null;
@@ -67,4 +67,3 @@ export async function GET(request: NextRequest) {
     }
   }
 }
-

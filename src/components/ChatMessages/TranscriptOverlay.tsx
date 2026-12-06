@@ -7,14 +7,14 @@ import { transcriptProtectedTranscriptGet } from '@/api/generated/endpoints/defa
 import type { TranscriptOverlayProps } from './types';
 import { Skeleton, SkeletonText } from '@/components/Skeleton';
 
-export function TranscriptOverlay({ 
-  citation, 
-  citationNumber, 
-  authToken, 
-  preFetchedTranscript, 
+export function TranscriptOverlay({
+  citation,
+  citationNumber,
+  authToken,
+  preFetchedTranscript,
   fetchingPromise,
   getTranscript,
-  onClose 
+  onClose
 }: TranscriptOverlayProps) {
   const [transcript, setTranscript] = useState<Transcript | null>(preFetchedTranscript || null);
   const [loading, setLoading] = useState(!preFetchedTranscript);
@@ -117,15 +117,15 @@ export function TranscriptOverlay({
   const chunk = citation.chunk_index >= 0 ? transcript?.content?.[citation.chunk_index] : transcript?.summary;
   const chunkText = typeof chunk === 'string' ? chunk : chunk?.text || '';
   const truncatedText = chunkText.length > 500
-    ? chunkText.substring(0, 500) + '...' 
+    ? chunkText.substring(0, 500) + '...'
     : chunkText;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={onClose}
     >
-      <div 
+      <div
         className="bg-background-elevated rounded-xl border border-border shadow-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >

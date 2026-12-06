@@ -27,12 +27,12 @@ export default function NewChatInterface() {
   // Handle chat topic updates - revalidate sidebar when a new topic is received
   const handleChatTopic = useCallback(async (topic: string) => {
     setChatTopic(topic);
-    
+
     // Optimistically update sidebar topic
     if (chatSessionIdRef.current) {
       const updatedSessions = [...chatSessions];
       const sessionIndex = updatedSessions.findIndex(s => s.public_id === chatSessionIdRef.current);
-      
+
       if (sessionIndex !== -1) {
         updatedSessions[sessionIndex] = {
           ...updatedSessions[sessionIndex],
@@ -41,7 +41,7 @@ export default function NewChatInterface() {
         updateChatSessions(updatedSessions);
       }
     }
-    
+
     // Refresh the page to update sidebar to show new chat topic
     try {
       router.refresh();
@@ -63,7 +63,7 @@ export default function NewChatInterface() {
         return;
       }
     }
-    
+
     setMessages([]);
     setChatTopic(null);
     chatSessionIdRef.current = null;
@@ -170,31 +170,31 @@ export default function NewChatInterface() {
         }
         throw new Error(`Failed to send message: ${response.statusText}`);
       }
-      
+
       // Optimistically update sidebar
       // We do this after successful response start to avoid jumping if it fails immediately
       const now = Math.floor(Date.now() / 1000);
       const updatedSessions = [...chatSessions];
       const existingSessionIndex = updatedSessions.findIndex(s => s.public_id === chatSessionId);
-      
-      const sessionToUpdate = existingSessionIndex !== -1 
-        ? updatedSessions[existingSessionIndex] 
+
+      const sessionToUpdate = existingSessionIndex !== -1
+        ? updatedSessions[existingSessionIndex]
         : {
-            public_id: chatSessionId,
-            chat_topic: chatTopic || 'New Chat',
-            created_on: now,
-            updated_on: now,
-            user_id: 0, // Placeholder
-            messages: []
-          };
+          public_id: chatSessionId,
+          chat_topic: chatTopic || 'New Chat',
+          created_on: now,
+          updated_on: now,
+          user_id: 0, // Placeholder
+          messages: []
+        };
 
       if (existingSessionIndex !== -1) {
         updatedSessions.splice(existingSessionIndex, 1);
       }
-      
+
       const newestTime = updatedSessions.reduce((max, s) => Math.max(max, s.updated_on), 0);
       sessionToUpdate.updated_on = Math.max(now, newestTime + 1);
-      
+
       updatedSessions.unshift(sessionToUpdate);
       updateChatSessions(updatedSessions);
 
@@ -273,39 +273,39 @@ export default function NewChatInterface() {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
-      
+
       setMessages((prev) => {
         const updated = [...prev];
         const lastAssistantIdx = updated.findLastIndex(
           (msg) => msg.role === 'assistant'
         );
-        
+
         if (lastAssistantIdx !== -1) {
           const lastMessage = updated[lastAssistantIdx];
-          
+
           // Filter out progress messages
           const cleanedContent = lastMessage.content.filter(
             (obj) => obj.data.type !== 'chat_progress'
           );
-          
+
           // Ensure there's at least one text delta to stop the "typing" indicator
           // if there's no other content
           const hasTextContent = cleanedContent.some(
             (obj) => obj.data.type === 'text_delta'
           );
-          
+
           if (!hasTextContent) {
             cleanedContent.push({
               data: { type: 'text_delta', delta: '' }
             });
           }
-          
+
           updated[lastAssistantIdx] = {
             ...lastMessage,
             content: cleanedContent
           };
         }
-        
+
         return updated;
       });
     }
@@ -360,11 +360,11 @@ export default function NewChatInterface() {
         {/* Input */}
         <div className="flex-shrink-0 border-t border-border bg-background-secondary p-4">
           <div className="max-w-5xl mx-auto">
-            <ChatInput 
-              ref={chatInputRef} 
-              onSend={handleSendMessage} 
+            <ChatInput
+              ref={chatInputRef}
+              onSend={handleSendMessage}
               onStop={handleStopStreaming}
-              disabled={isLoading} 
+              disabled={isLoading}
               isStreaming={isLoading}
             />
           </div>

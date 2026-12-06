@@ -23,8 +23,8 @@ const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, onStop, di
       if (textareaRef.current) {
         // On mobile, use scrollIntoView with better options to prevent excessive scrolling
         if (window.innerWidth <= 768) {
-          textareaRef.current.scrollIntoView({ 
-            behavior: 'smooth', 
+          textareaRef.current.scrollIntoView({
+            behavior: 'smooth',
             block: 'nearest',
             inline: 'nearest'
           });
@@ -53,7 +53,7 @@ const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, onStop, di
       const viewportHeight = window.visualViewport?.height || window.innerHeight;
       const maxScroll = document.documentElement.scrollHeight - viewportHeight;
       const currentScroll = window.scrollY || window.pageYOffset;
-      
+
       // If scrolled past the input area, prevent it
       if (currentScroll > maxScroll) {
         window.scrollTo({
@@ -68,23 +68,23 @@ const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, onStop, di
       initialScrollY = window.scrollY || window.pageYOffset;
       isUserScrolling = false;
       keyboardVisible = true;
-      
+
       // Clear any pending scroll adjustments
       clearTimeout(scrollTimeout);
-      
+
       // Wait for browser's automatic scroll to complete, then adjust if needed
       scrollTimeout = setTimeout(() => {
         if (isUserScrolling) return; // Don't adjust if user is manually scrolling
-        
+
         const containerRect = container.getBoundingClientRect();
         const viewportHeight = window.visualViewport?.height || window.innerHeight;
         const inputBottom = containerRect.bottom;
         const currentScrollY = window.scrollY || window.pageYOffset;
         const scrollDelta = Math.abs(currentScrollY - initialScrollY);
-        
+
         // Prevent scrolling below the input
         preventScrollBelow();
-        
+
         // If browser scrolled too much (more than 100px), adjust back
         if (scrollDelta > 100) {
           // Calculate how much we should scroll (keep input visible but not too far)
@@ -115,7 +115,7 @@ const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, onStop, di
         const viewportHeight = window.visualViewport?.height || window.innerHeight;
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewportHeight);
         const currentScroll = window.scrollY || window.pageYOffset;
-        
+
         // If trying to scroll past the max, prevent it
         if (currentScroll > maxScroll + 10) {
           window.scrollTo({
@@ -144,11 +144,11 @@ const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, onStop, di
     textarea.addEventListener('focus', handleFocus);
     textarea.addEventListener('blur', handleBlur);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    
+
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', handleVisualViewportResize);
     }
-    
+
     return () => {
       clearTimeout(scrollTimeout);
       textarea.removeEventListener('focus', handleFocus);
@@ -165,11 +165,11 @@ const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, onStop, di
     if (!textarea) return;
 
     textarea.style.height = 'auto';
-    
+
     const lineHeight = 24;
     const padding = 24;
     const maxHeight = lineHeight * 10 + padding;
-    
+
     const scrollHeight = textarea.scrollHeight;
     textarea.style.height = `${Math.min(scrollHeight, maxHeight)}px`;
     textarea.style.overflowY = scrollHeight > maxHeight ? 'auto' : 'hidden';
@@ -188,8 +188,8 @@ const ChatInput = forwardRef<ChatInputRef, ChatInputProps>(({ onSend, onStop, di
 
   return (
     <form onSubmit={handleSubmit}>
-      <div 
-        ref={inputContainerRef} 
+      <div
+        ref={inputContainerRef}
         className="flex gap-3 items-end"
         style={{
           scrollMarginBottom: '20px',

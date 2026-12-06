@@ -34,7 +34,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // Apply theme class to document and save to localStorage
   useEffect(() => {
     if (!mounted) return;
-    
+
     const root = document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
@@ -64,4 +64,3 @@ export function useTheme() {
   }
   return context;
 }
-

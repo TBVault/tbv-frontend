@@ -15,12 +15,12 @@ export default function HistoricalChatLoading() {
           <div className="max-w-5xl mx-auto w-full space-y-6 flex-1">
             {/* User message skeleton */}
             <SkeletonChatMessage isUser={true} lines={2} />
-            
+
             {/* Assistant message skeleton */}
             <div className="flex justify-start">
               <div className="w-full">
                 <SkeletonText lines={4} className="mb-4" />
-                
+
                 {/* Sources section skeleton */}
                 <div className="mt-4 pt-4 border-t border-border">
                   <Skeleton className="h-4 w-20 mb-3" />
@@ -35,7 +35,7 @@ export default function HistoricalChatLoading() {
 
             {/* Another user message */}
             <SkeletonChatMessage isUser={true} lines={1} />
-            
+
             {/* Another assistant message */}
             <div className="flex justify-start">
               <div className="w-full">
@@ -58,4 +58,3 @@ export default function HistoricalChatLoading() {
     </div>
   );
 }
-

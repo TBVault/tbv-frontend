@@ -13,16 +13,16 @@ interface SidebarLayoutProps {
   browsingHistory?: BrowsingHistory[];
 }
 
-function SidebarLayoutContent({ 
-  children, 
+function SidebarLayoutContent({
+  children,
   transcriptCount = 0,
   chatCount = 0,
 }: SidebarLayoutProps) {
   const { isCollapsed, setIsCollapsed, browsingHistory, chatSessions } = useSidebar();
-  
+
   return (
     <div className="flex min-h-screen-mobile h-screen-mobile">
-      <AppSidebar 
+      <AppSidebar
         chatSessions={chatSessions}
         showChatHistory={true}
         transcriptCount={transcriptCount}
@@ -47,4 +47,3 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
     </SidebarProvider>
   );
 }
-

@@ -22,12 +22,12 @@ export function Skeleton({ className = '', style }: SkeletonProps) {
 /**
  * Skeleton for text lines
  */
-export function SkeletonText({ 
-  lines = 1, 
+export function SkeletonText({
+  lines = 1,
   className = '',
   lastLineWidth = '60%',
-}: { 
-  lines?: number; 
+}: {
+  lines?: number;
   className?: string;
   lastLineWidth?: string;
 }) {
@@ -37,8 +37,8 @@ export function SkeletonText({
         <Skeleton
           key={i}
           className="h-4"
-          style={{ 
-            width: i === lines - 1 && lines > 1 ? lastLineWidth : '100%' 
+          style={{
+            width: i === lines - 1 && lines > 1 ? lastLineWidth : '100%'
           }}
         />
       ))}
@@ -49,10 +49,10 @@ export function SkeletonText({
 /**
  * Skeleton for circular avatars
  */
-export function SkeletonAvatar({ 
+export function SkeletonAvatar({
   size = 40,
   className = '',
-}: { 
+}: {
   size?: number;
   className?: string;
 }) {
@@ -67,10 +67,10 @@ export function SkeletonAvatar({
 /**
  * Skeleton for chat message bubbles
  */
-export function SkeletonChatMessage({ 
+export function SkeletonChatMessage({
   isUser = false,
   lines = 3,
-}: { 
+}: {
   isUser?: boolean;
   lines?: number;
 }) {
@@ -151,4 +151,3 @@ export function SkeletonChatHistoryGroup({ count = 3 }: { count?: number }) {
     </div>
   );
 }
-

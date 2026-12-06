@@ -41,4 +41,3 @@ export function processStreamBuffer(
 
   return remaining;
 }
-

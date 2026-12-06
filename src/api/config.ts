@@ -16,4 +16,3 @@ export const BACKEND_URL = typeof window !== 'undefined'
 export function getFullUrl(relativePath: string): string {
   return `${BACKEND_URL}${relativePath}`;
 }
-

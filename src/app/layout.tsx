@@ -1,21 +1,21 @@
-import "./globals.css";
+import './globals.css';
 
-import SessionProvider from "@/components/SessionProvider";
-import SidebarLayout from "@/components/SidebarLayout";
-import ViewportHeightFix from "@/components/ViewportHeightFix";
-import { ThemeProvider } from "@/contexts/ThemeContext";
-import { auth } from "@/auth";
-import { chatSessionsProtectedChatSessionsGet, transcriptsProtectedTranscriptsGet, browsingHistoryProtectedBrowsingHistoryGet } from "@/api/generated/endpoints/default/default";
-import type { ChatSession, BrowsingHistory } from "@/api/generated/schemas";
+import SessionProvider from '@/components/SessionProvider';
+import SidebarLayout from '@/components/SidebarLayout';
+import ViewportHeightFix from '@/components/ViewportHeightFix';
+import { ThemeProvider } from '@/contexts/ThemeContext';
+import { auth } from '@/auth';
+import { chatSessionsProtectedChatSessionsGet, transcriptsProtectedTranscriptsGet, browsingHistoryProtectedBrowsingHistoryGet } from '@/api/generated/endpoints/default/default';
+import type { ChatSession, BrowsingHistory } from '@/api/generated/schemas';
 
 export const metadata = {
-  title: "The Bhakti Vault",
+  title: 'The Bhakti Vault',
   description: "H.G. Vaiśeṣika Dāsa's Lecture Archive",
 };
 
 async function getLayoutData() {
   const session = await auth();
-  
+
   if (!session?.idToken) {
     return { chatSessions: [], transcriptCount: 0, chatCount: 0, browsingHistory: [] };
   }
@@ -55,7 +55,7 @@ async function getLayoutData() {
     if (chatResponse.status === 200) {
       chatSessions = chatResponse.data;
     }
-    
+
     if (transcriptResponse.status === 200) {
       transcriptCount = transcriptResponse.data.total_count;
     }
@@ -67,8 +67,8 @@ async function getLayoutData() {
     console.error('Error fetching layout data:', error);
   }
 
-  return { 
-    chatSessions, 
+  return {
+    chatSessions,
     transcriptCount,
     chatCount: chatSessions.length,
     browsingHistory,
@@ -88,7 +88,7 @@ export default async function RootLayout({
         <ViewportHeightFix />
         <SessionProvider>
           <ThemeProvider>
-            <SidebarLayout 
+            <SidebarLayout
               chatSessions={chatSessions}
               transcriptCount={transcriptCount}
               chatCount={chatCount}

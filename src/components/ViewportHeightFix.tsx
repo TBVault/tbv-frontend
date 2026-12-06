@@ -15,7 +15,7 @@ export default function ViewportHeightFix() {
       }
       const vh = height * 0.01;
       document.documentElement.style.setProperty('--vh', `${vh}px`);
-      
+
       // On mobile, also set body and html height directly to prevent scrolling
       if (window.innerWidth <= 768) {
         document.body.style.height = `${height}px`;
@@ -34,7 +34,7 @@ export default function ViewportHeightFix() {
     const handleResize = () => {
       setViewportHeight();
     };
-    
+
     const handleOrientationChange = () => {
       // Delay slightly to ensure accurate height after orientation change
       setTimeout(setViewportHeight, 100);
@@ -42,7 +42,7 @@ export default function ViewportHeightFix() {
 
     window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('orientationchange', handleOrientationChange);
-    
+
     // Listen for visual viewport changes (mobile browser UI show/hide and keyboard)
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', setViewportHeight);
@@ -74,4 +74,3 @@ export default function ViewportHeightFix() {
 
   return null;
 }
-

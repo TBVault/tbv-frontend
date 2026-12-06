@@ -9,7 +9,7 @@ import { customFetch } from '@/api/customFetch';
  */
 export async function trackTranscriptView(transcriptId: string) {
   const session = await auth();
-  
+
   if (!session?.idToken) {
     return { success: false, error: 'Not authenticated' };
   }
@@ -50,7 +50,7 @@ export async function trackTranscriptView(transcriptId: string) {
  */
 export async function getBrowsingHistory() {
   const session = await auth();
-  
+
   if (!session?.idToken) {
     return { success: false, data: [] };
   }

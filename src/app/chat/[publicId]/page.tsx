@@ -79,13 +79,13 @@ const getChatSessionData = cache(async (chatSessionId: string) => {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { publicId } = await params;
   const { data } = await getChatSessionData(publicId);
-  
+
   if (data?.status === 200 && data.data.chat_session?.chat_topic) {
     return {
       title: `${data.data.chat_session.chat_topic} | The Bhakti Vault`,
     };
   }
-  
+
   return {
     title: 'Conversation | The Bhakti Vault',
   };
@@ -106,10 +106,10 @@ export default async function HistoricalChatPage({ params }: PageProps) {
     }
   }
 
-  const error = fetchError ? (fetchError instanceof Error ? fetchError.message : "Failed to fetch chat session") : null;
+  const error = fetchError ? (fetchError instanceof Error ? fetchError.message : 'Failed to fetch chat session') : null;
 
   if (chatSessionData?.status === 200 && !chatSessionData.data.chat_session) {
-    throw new Error("Chat session data is missing");
+    throw new Error('Chat session data is missing');
   }
 
   if (error) {

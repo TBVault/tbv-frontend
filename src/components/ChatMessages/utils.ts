@@ -1,5 +1,5 @@
-import type { 
-  ChatSessionMessage, 
+import type {
+  ChatSessionMessage,
   TranscriptCitation,
   WebSearchCitation,
   TextDelta,
@@ -26,7 +26,7 @@ export function extractCitations(message: ChatSessionMessage): CitationMetadata[
 
   message.content.forEach((chatObject) => {
     const data = chatObject.data;
-    
+
     if (data.type === 'transcript_citation') {
       const citation = data as TranscriptCitation;
       const key = `transcript-${citation.transcript_id}-${citation.chunk_index}`;
@@ -109,4 +109,3 @@ export function generateCopyText(
 
   return text;
 }
-

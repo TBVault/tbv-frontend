@@ -4,13 +4,13 @@ import type { ChatObject, Transcript } from '@/api/generated/schemas';
 import type { CitationMetadata } from './types';
 import { ChatObjectRenderer } from './ChatObjectRenderer';
 
-export function MarkdownWithCitations({ 
+export function MarkdownWithCitations({
   segments,
   citationMap,
   transcriptTitles,
   webTitles,
   transcriptData,
-}: { 
+}: {
   segments: Array<{ type: 'text' | 'citation'; content: string | ChatObject }>;
   citationMap: Map<string, CitationMetadata>;
   transcriptTitles: Map<string, string>;
@@ -20,7 +20,7 @@ export function MarkdownWithCitations({
   let combinedText = '';
   const citations: ChatObject[] = [];
   const citationPlaceholder = '__CITATION__';
-  
+
   segments.forEach((segment) => {
     if (segment.type === 'text') {
       combinedText += segment.content as string;
@@ -35,7 +35,7 @@ export function MarkdownWithCitations({
     if (index >= citations.length) {
       return null;
     }
-    
+
     const chatObject = citations[index];
     const rendered = (
       <ChatObjectRenderer
@@ -46,11 +46,11 @@ export function MarkdownWithCitations({
         transcriptData={transcriptData}
       />
     );
-    
+
     if (!rendered) {
       return null;
     }
-    
+
     return (
       <span className="inline-flex align-baseline mx-0.5">
         {rendered}
@@ -67,7 +67,7 @@ export function MarkdownWithCitations({
     new RegExp(`${citationPlaceholder}(\\d+)${citationPlaceholder}`, 'g'),
     (match, index) => `\`CITATION_${index}\``
   );
-  
+
   processedText = processedText.replace(/(`CITATION_-?\d+`)(`CITATION_-?\d+`)+/g, (match) => {
     return match.replace(/``/g, '` `');
   });
@@ -82,14 +82,14 @@ export function MarkdownWithCitations({
         li: ({ children }) => <li className="leading-normal mb-0">{children}</li>,
         code: ({ children, className, node }) => {
           let codeText = '';
-          
+
           if (node && 'children' in node && Array.isArray(node.children) && node.children.length > 0) {
             const firstChild = node.children[0];
             if (firstChild && typeof firstChild === 'object' && 'value' in firstChild) {
               codeText = String(firstChild.value);
             }
           }
-          
+
           if (!codeText) {
             if (typeof children === 'string') {
               codeText = children;
@@ -99,17 +99,17 @@ export function MarkdownWithCitations({
               codeText = String(children);
             }
           }
-          
+
           const trimmed = codeText.trim();
           const citationMatch = trimmed.match(/^CITATION_(-?\d+)$/);
-          
+
           if (citationMatch) {
             const citationIndex = parseInt(citationMatch[1], 10);
             if (citationIndex >= 0 && citationIndex < citations.length) {
               return <CitationPill index={citationIndex} />;
             }
           }
-          
+
           const mergedMatch = trimmed.match(/^CITATION_(-?\d+)(?:CITATION_(-?\d+))+$/);
           if (mergedMatch) {
             const allMatches = trimmed.match(/CITATION_(-?\d+)/g);
@@ -130,7 +130,7 @@ export function MarkdownWithCitations({
               );
             }
           }
-          
+
           const isInline = !className;
           return isInline ? (
             <code className="bg-foreground-muted/20 px-1.5 py-0.5 rounded text-sm font-mono text-foreground">

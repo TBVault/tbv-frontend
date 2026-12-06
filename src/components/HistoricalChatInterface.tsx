@@ -43,11 +43,11 @@ export default function HistoricalChatInterface({
 
   const handleChatTopic = useCallback(async (topic: string) => {
     setChatTopic(topic);
-    
+
     // Optimistically update sidebar topic
     const updatedSessions = [...chatSessions];
     const sessionIndex = updatedSessions.findIndex(s => s.public_id === chatSessionId);
-    
+
     if (sessionIndex !== -1) {
       updatedSessions[sessionIndex] = {
         ...updatedSessions[sessionIndex],
@@ -55,7 +55,7 @@ export default function HistoricalChatInterface({
       };
       updateChatSessions(updatedSessions);
     }
-    
+
     try {
       router.refresh();
     } catch (error) {
@@ -164,25 +164,25 @@ export default function HistoricalChatInterface({
       const now = Math.floor(Date.now() / 1000);
       const updatedSessions = [...chatSessions];
       const existingSessionIndex = updatedSessions.findIndex(s => s.public_id === chatSessionId);
-      
-      const sessionToUpdate = existingSessionIndex !== -1 
-        ? updatedSessions[existingSessionIndex] 
+
+      const sessionToUpdate = existingSessionIndex !== -1
+        ? updatedSessions[existingSessionIndex]
         : {
-            public_id: chatSessionId,
-            chat_topic: chatTopic || chatSession?.chat_topic || 'Conversation',
-            created_on: now,
-            updated_on: now,
-            user_id: 0, // Placeholder
-            messages: []
-          };
+          public_id: chatSessionId,
+          chat_topic: chatTopic || chatSession?.chat_topic || 'Conversation',
+          created_on: now,
+          updated_on: now,
+          user_id: 0, // Placeholder
+          messages: []
+        };
 
       if (existingSessionIndex !== -1) {
         updatedSessions.splice(existingSessionIndex, 1);
       }
-      
+
       const newestTime = updatedSessions.reduce((max, s) => Math.max(max, s.updated_on), 0);
       sessionToUpdate.updated_on = Math.max(now, newestTime + 1);
-      
+
       updatedSessions.unshift(sessionToUpdate);
       updateChatSessions(updatedSessions);
 
@@ -260,39 +260,39 @@ export default function HistoricalChatInterface({
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
-      
+
       setMessages((prev) => {
         const updated = [...prev];
         const lastAssistantIdx = updated.findLastIndex(
           (msg) => msg.role === 'assistant'
         );
-        
+
         if (lastAssistantIdx !== -1) {
           const lastMessage = updated[lastAssistantIdx];
-          
+
           // Filter out progress messages
           const cleanedContent = lastMessage.content.filter(
             (obj) => obj.data.type !== 'chat_progress'
           );
-          
+
           // Ensure there's at least one text delta to stop the "typing" indicator
           // if there's no other content
           const hasTextContent = cleanedContent.some(
             (obj) => obj.data.type === 'text_delta'
           );
-          
+
           if (!hasTextContent) {
             cleanedContent.push({
               data: { type: 'text_delta', delta: '' }
             });
           }
-          
+
           updated[lastAssistantIdx] = {
             ...lastMessage,
             content: cleanedContent
           };
         }
-        
+
         return updated;
       });
     }
@@ -321,12 +321,12 @@ export default function HistoricalChatInterface({
             <div className="max-w-5xl mx-auto w-full space-y-6 flex-1">
               {/* User message skeleton */}
               <SkeletonChatMessage isUser={true} lines={2} />
-              
+
               {/* Assistant message skeleton */}
               <div className="flex justify-start">
                 <div className="w-full">
                   <SkeletonText lines={4} className="mb-4" />
-                  
+
                   {/* Sources section skeleton */}
                   <div className="mt-4 pt-4 border-t border-border">
                     <Skeleton className="h-4 w-20 mb-3" />
@@ -412,11 +412,11 @@ export default function HistoricalChatInterface({
         {/* Input */}
         <div className="flex-shrink-0 border-t border-border bg-background-secondary p-4">
           <div className="max-w-5xl mx-auto">
-            <ChatInput 
-              ref={chatInputRef} 
-              onSend={handleSendMessage} 
+            <ChatInput
+              ref={chatInputRef}
+              onSend={handleSendMessage}
               onStop={handleStopStreaming}
-              disabled={isLoading} 
+              disabled={isLoading}
               isStreaming={isLoading}
             />
           </div>

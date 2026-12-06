@@ -8,7 +8,7 @@ export default function TranscriptLoading() {
         <div className="mb-10 px-4 lg:px-0">
           {/* Title */}
           <Skeleton className="h-10 w-3/4 mb-6" />
-          
+
           {/* Subtitle (original title) */}
           <Skeleton className="h-5 w-1/2 mb-4" />
 
@@ -42,7 +42,7 @@ export default function TranscriptLoading() {
               <Skeleton className="h-6 w-11 rounded-full" />
             </div>
           </div>
-          
+
           {/* Transcript chunks */}
           <div>
             {[1, 2, 3, 4, 5].map((i) => (
@@ -62,4 +62,3 @@ export default function TranscriptLoading() {
     </div>
   );
 }
-

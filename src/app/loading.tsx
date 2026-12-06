@@ -35,7 +35,7 @@ export default function ProfileLoading() {
               </div>
             </div>
           </div>
-          
+
           <div className="bg-background-elevated rounded-xl border border-border p-6">
             <div className="flex items-center gap-4">
               <Skeleton className="w-12 h-12 rounded-xl" />
@@ -79,4 +79,3 @@ export default function ProfileLoading() {
     </div>
   );
 }
-

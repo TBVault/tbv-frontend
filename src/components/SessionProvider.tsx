@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { SessionProvider as NextAuthSessionProvider } from "next-auth/react";
-import { useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { SessionProvider as NextAuthSessionProvider } from 'next-auth/react';
+import { useEffect } from 'react';
+import { useSession } from 'next-auth/react';
 
 // Component to handle proactive token refresh
 function TokenRefreshHandler() {
@@ -18,22 +18,22 @@ function TokenRefreshHandler() {
         // Trigger session update, which will call JWT callback and refresh token if needed
         await update();
       } catch (error) {
-        console.error("Error refreshing session:", error);
+        console.error('Error refreshing session:', error);
       }
     }, 50 * 60 * 1000); // 50 minutes
 
     // Also refresh when page becomes visible again (user returns from another tab)
     const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
+      if (document.visibilityState === 'visible') {
         update();
       }
     };
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       clearInterval(refreshInterval);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [session, update]);
 
@@ -52,4 +52,3 @@ export default function SessionProvider({
     </NextAuthSessionProvider>
   );
 }
-

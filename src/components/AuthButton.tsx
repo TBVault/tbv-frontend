@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { useState, useRef } from "react";
-import Image from "next/image";
-import { useSession, signIn, signOut } from "next-auth/react";
-import { usePathname } from "next/navigation";
-import { useClickOutside } from "@/utils/useClickOutside";
+import { useState, useRef } from 'react';
+import Image from 'next/image';
+import { useSession, signIn, signOut } from 'next-auth/react';
+import { usePathname } from 'next/navigation';
+import { useClickOutside } from '@/utils/useClickOutside';
 
 export default function AuthButton() {
   const { data: session, status } = useSession();
@@ -15,7 +15,7 @@ export default function AuthButton() {
 
   useClickOutside(dropdownRef, () => setIsOpen(false), isOpen);
 
-  if (status === "loading") {
+  if (status === 'loading') {
     return (
       <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-neutral-200 animate-pulse"></div>
     );
@@ -35,7 +35,7 @@ export default function AuthButton() {
           {session.user.image && !imageError ? (
             <Image
               src={session.user.image}
-              alt={userName || "User"}
+              alt={userName || 'User'}
               width={40}
               height={40}
               className="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-border hover:border-primary-500 transition-colors"
@@ -76,8 +76,8 @@ export default function AuthButton() {
     <button
       onClick={() => {
         // If on error page, redirect to home after successful sign-in
-        const callbackUrl = pathname?.includes("/auth/error") ? "/" : undefined;
-        signIn("oidc", { callbackUrl });
+        const callbackUrl = pathname?.includes('/auth/error') ? '/' : undefined;
+        signIn('oidc', { callbackUrl });
       }}
       className="px-4 py-2 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-lg transition-colors"
     >
@@ -85,4 +85,3 @@ export default function AuthButton() {
     </button>
   );
 }
-

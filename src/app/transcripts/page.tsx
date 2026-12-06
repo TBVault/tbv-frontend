@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { auth } from "@/auth";
-import { redirect } from "next/navigation";
+import { auth } from '@/auth';
+import { redirect } from 'next/navigation';
 import { transcriptsProtectedTranscriptsGet, searchFromTranscriptsProtectedSearchTranscriptsGet } from '@/api/generated/endpoints/default/default';
 import TranscriptsView from '@/components/TranscriptsView';
 import GatedPage from '@/components/GatedPage';
@@ -10,7 +10,7 @@ import { SearchFieldType } from '../../api';
 import { Skeleton, SkeletonTranscriptCard } from '@/components/Skeleton';
 
 export const metadata: Metadata = {
-  title: "Transcripts | The Bhakti Vault",
+  title: 'Transcripts | The Bhakti Vault',
 };
 
 interface PageProps {
@@ -30,10 +30,10 @@ async function TranscriptsContent({ searchParams }: PageProps) {
 
   try {
     if (query) {
-      const includeFields = searchMode === 'content' 
+      const includeFields = searchMode === 'content'
         ? [SearchFieldType.text]
         : [SearchFieldType.title, SearchFieldType.semantic_title, SearchFieldType.summary];
-      
+
       const response = await searchFromTranscriptsProtectedSearchTranscriptsGet(
         {
           query: query,
@@ -50,12 +50,12 @@ async function TranscriptsContent({ searchParams }: PageProps) {
           },
         }
       );
-      
+
       if (response.status === 200) {
         return (
           <div className="min-h-screen py-8 px-6 lg:px-12">
             <div className="max-w-5xl mx-auto">
-              <TranscriptsView 
+              <TranscriptsView
                 searchResults={searchMode === 'metadata' ? response.data.metadata_results : undefined}
                 chunkResults={searchMode === 'content' ? response.data.chunk_results : undefined}
                 currentPage={page}
@@ -70,10 +70,10 @@ async function TranscriptsContent({ searchParams }: PageProps) {
           </div>
         );
       }
-      
+
       throw new Error('Failed to fetch search results');
     }
-    
+
     const response = await transcriptsProtectedTranscriptsGet(
       {
         page_number: page,
@@ -88,12 +88,12 @@ async function TranscriptsContent({ searchParams }: PageProps) {
         },
       }
     );
-    
+
     if (response.status === 200) {
       return (
         <div className="min-h-screen py-8 px-6 lg:px-12">
           <div className="max-w-5xl mx-auto">
-            <TranscriptsView 
+            <TranscriptsView
               transcripts={response.data.transcripts}
               currentPage={page}
               totalPages={response.data.page_count}
@@ -102,14 +102,14 @@ async function TranscriptsContent({ searchParams }: PageProps) {
         </div>
       );
     }
-    
+
     throw new Error('Failed to fetch transcripts');
   } catch (error: unknown) {
     const err = error as { status?: number; message?: string };
     if (err?.status === 401 || err?.status === 403 || err?.message?.includes('401') || err?.message?.includes('403')) {
       redirect('/auth/error');
     }
-    
+
     return (
       <div className="min-h-screen py-8 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
@@ -143,7 +143,7 @@ function TranscriptsLoadingSkeleton() {
               <Skeleton className="h-9 w-9 rounded" />
             </div>
           </div>
-          
+
           {/* Search bar skeleton */}
           <Skeleton className="w-full h-12 rounded-xl" />
         </div>

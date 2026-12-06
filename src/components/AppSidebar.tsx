@@ -56,8 +56,8 @@ function groupChatsByDate(chatSessions: ChatSession[]): { label: string; chats: 
   return groups.filter(g => g.chats.length > 0);
 }
 
-export default function AppSidebar({ 
-  chatSessions = [], 
+export default function AppSidebar({
+  chatSessions = [],
   showChatHistory = true,
   transcriptCount = 0,
   chatCount = 0,
@@ -72,29 +72,29 @@ export default function AppSidebar({
   const { isMobileOpen, setIsMobileOpen } = useMobileSidebar();
   const [internalIsCollapsed, setInternalIsCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  
+
   // Detect mobile view (below lg breakpoint, which is 1024px in Tailwind)
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 1024);
     };
-    
+
     // Check on mount
     checkMobile();
-    
+
     // Listen for resize events
     window.addEventListener('resize', checkMobile);
-    
+
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
-  
+
   // Use controlled state if provided, otherwise use internal state
   // On mobile, always use false (not collapsed) regardless of state
   const isCollapsed = isMobile ? false : (controlledIsCollapsed !== undefined ? controlledIsCollapsed : internalIsCollapsed);
   const setIsCollapsed = (collapsed: boolean) => {
     // Don't allow collapsing on mobile
     if (isMobile) return;
-    
+
     if (onCollapsedChange) {
       onCollapsedChange(collapsed);
     } else {
@@ -105,32 +105,32 @@ export default function AppSidebar({
   const [imageError, setImageError] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null!);
   const sidebarRef = useRef<HTMLDivElement>(null!);
-  
+
   // Collapsible sections state with localStorage persistence
   // Start with default collapsed state to match SSR, then hydrate from localStorage
   const [isRecentChatsCollapsed, setIsRecentChatsCollapsed] = useState(true);
   const [isRecentlyViewedCollapsed, setIsRecentlyViewedCollapsed] = useState(true);
-  
+
   // Hydrate collapse states from localStorage after mount to avoid hydration mismatch
   useEffect(() => {
     const savedChats = localStorage.getItem('recentChatsCollapsed');
     if (savedChats !== null) {
       setIsRecentChatsCollapsed(JSON.parse(savedChats));
     }
-    
+
     const savedViewed = localStorage.getItem('recentlyViewedCollapsed');
     if (savedViewed !== null) {
       setIsRecentlyViewedCollapsed(JSON.parse(savedViewed));
     }
   }, []);
-  
+
   // Persist collapse state to localStorage
   const toggleRecentChats = () => {
     const newValue = !isRecentChatsCollapsed;
     setIsRecentChatsCollapsed(newValue);
     localStorage.setItem('recentChatsCollapsed', JSON.stringify(newValue));
   };
-  
+
   const toggleRecentlyViewed = () => {
     const newValue = !isRecentlyViewedCollapsed;
     setIsRecentlyViewedCollapsed(newValue);
@@ -138,7 +138,7 @@ export default function AppSidebar({
   };
 
   useClickOutside(profileRef, () => setIsProfileOpen(false), isProfileOpen);
-  
+
   // Close mobile sidebar when clicking outside
   useClickOutside(sidebarRef, () => {
     if (isMobileOpen) setIsMobileOpen(false);
@@ -161,7 +161,7 @@ export default function AppSidebar({
   const handleNewChat = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     localStorage.removeItem('currentChatSessionId');
-    
+
     if (pathname === '/chat') {
       router.push(`/chat?reset=${Date.now()}`);
     } else {
@@ -178,7 +178,7 @@ export default function AppSidebar({
     <>
       {/* Mobile overlay */}
       {isMobileOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setIsMobileOpen(false)}
         />
@@ -230,10 +230,10 @@ export default function AppSidebar({
             href="/chat"
             onClick={handleNewChat}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors group
-              ${pathname === '/chat' && !pathname.includes('/chat/') 
-                ? 'bg-sidebar-active text-foreground' 
-                : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
-              }
+              ${pathname === '/chat' && !pathname.includes('/chat/')
+      ? 'bg-sidebar-active text-foreground'
+      : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
+    }
               ${isCollapsed ? 'justify-center' : ''}
             `}
             title={isCollapsed ? 'New Chat' : undefined}
@@ -247,10 +247,10 @@ export default function AppSidebar({
           <Link
             href="/transcripts"
             className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors
-              ${pathname?.startsWith('/transcript') 
-                ? 'bg-sidebar-active text-foreground' 
-                : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
-              }
+              ${pathname?.startsWith('/transcript')
+      ? 'bg-sidebar-active text-foreground'
+      : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
+    }
               ${isCollapsed ? 'justify-center' : ''}
             `}
             title={isCollapsed ? 'Browse Transcripts' : undefined}
@@ -270,8 +270,8 @@ export default function AppSidebar({
               !isRecentChatsCollapsed && !isRecentlyViewedCollapsed && browsingHistory.length > 0
                 ? 'flex-1 max-h-[50%]'
                 : !isRecentChatsCollapsed
-                ? 'flex-1'
-                : 'flex-shrink-0'
+                  ? 'flex-1'
+                  : 'flex-shrink-0'
             }`}>
               <button
                 onClick={toggleRecentChats}
@@ -312,16 +312,16 @@ export default function AppSidebar({
                                 key={chat.public_id}
                                 href={`/chat/${chat.public_id}`}
                                 className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors group
-                                  ${pathname === `/chat/${chat.public_id}` 
-                                    ? 'bg-sidebar-active text-foreground' 
-                                    : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
-                                  }
+                                  ${pathname === `/chat/${chat.public_id}`
+                                ? 'bg-sidebar-active text-foreground'
+                                : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
+                              }
                                 `}
                               >
                                 <svg
                                   className={`w-4 h-4 flex-shrink-0 ${
-                                    pathname === `/chat/${chat.public_id}` 
-                                      ? 'text-primary-500' 
+                                    pathname === `/chat/${chat.public_id}`
+                                      ? 'text-primary-500'
                                       : 'text-foreground-muted group-hover:text-foreground-tertiary'
                                   }`}
                                   fill="none"
@@ -355,8 +355,8 @@ export default function AppSidebar({
                 !isRecentChatsCollapsed && !isRecentlyViewedCollapsed
                   ? 'flex-1 max-h-[50%]'
                   : !isRecentlyViewedCollapsed
-                  ? 'flex-1'
-                  : 'flex-shrink-0'
+                    ? 'flex-1'
+                    : 'flex-shrink-0'
               }`}>
                 <button
                   onClick={toggleRecentlyViewed}
@@ -386,16 +386,16 @@ export default function AppSidebar({
                             key={item.public_id}
                             href={`/transcript/${item.transcript_id}`}
                             className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors group
-                              ${pathname === `/transcript/${item.transcript_id}` 
-                                ? 'bg-sidebar-active text-foreground' 
-                                : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
-                              }
+                              ${pathname === `/transcript/${item.transcript_id}`
+                            ? 'bg-sidebar-active text-foreground'
+                            : 'text-foreground-secondary hover:text-foreground hover:bg-sidebar-hover'
+                          }
                             `}
                           >
                             <svg
                               className={`w-4 h-4 flex-shrink-0 ${
-                                pathname === `/transcript/${item.transcript_id}` 
-                                  ? 'text-primary-500' 
+                                pathname === `/transcript/${item.transcript_id}`
+                                  ? 'text-primary-500'
                                   : 'text-foreground-muted group-hover:text-foreground-tertiary'
                               }`}
                               fill="none"
@@ -502,7 +502,7 @@ export default function AppSidebar({
                       </span>
                     </div>
                   </div>
-                  
+
                   <div className="px-4 py-3 border-b border-border">
                     <div className="grid grid-cols-2 gap-3">
                       <div className="text-center">
@@ -596,4 +596,3 @@ export default function AppSidebar({
     </>
   );
 }
-

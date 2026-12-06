@@ -26,4 +26,3 @@ export default function MobilePageHeader({ title }: MobilePageHeaderProps) {
     </header>
   );
 }
-

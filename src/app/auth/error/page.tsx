@@ -1,47 +1,47 @@
-"use client";
+'use client';
 
-import { Suspense, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import { useSession, signIn } from "next-auth/react";
-import Link from "next/link";
+import { Suspense, useEffect } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { useSession, signIn } from 'next-auth/react';
+import Link from 'next/link';
 
 function AuthErrorContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { data: session, status } = useSession();
-  const error = searchParams.get("error");
+  const error = searchParams.get('error');
 
   useEffect(() => {
-    if (status === "authenticated" && session?.user?.id) {
-      router.push("/");
+    if (status === 'authenticated' && session?.user?.id) {
+      router.push('/');
     }
   }, [status, session, router]);
 
   const getErrorMessage = (error: string | null) => {
     switch (error) {
-      case "Configuration":
+      case 'Configuration':
         return {
-          title: "Access Denied",
-          message: "Your Google account was authenticated successfully, but you are not authorized to access The Bhakti Vault.",
+          title: 'Access Denied',
+          message: 'Your Google account was authenticated successfully, but you are not authorized to access The Bhakti Vault.',
           details: "This platform is restricted to H.G. Vaiśeṣika Dāsa's team members only.",
         };
-      case "AccessDenied":
+      case 'AccessDenied':
         return {
-          title: "Access Denied",
-          message: "You do not have permission to access this application.",
-          details: "This platform is restricted to authorized team members only.",
+          title: 'Access Denied',
+          message: 'You do not have permission to access this application.',
+          details: 'This platform is restricted to authorized team members only.',
         };
-      case "Verification":
+      case 'Verification':
         return {
-          title: "Verification Error",
-          message: "The verification token has expired or has already been used.",
-          details: "Please try signing in again.",
+          title: 'Verification Error',
+          message: 'The verification token has expired or has already been used.',
+          details: 'Please try signing in again.',
         };
       default:
         return {
-          title: "Authentication Error",
-          message: "An error occurred during authentication.",
-          details: "Please try again or contact your administrator if the problem persists.",
+          title: 'Authentication Error',
+          message: 'An error occurred during authentication.',
+          details: 'Please try again or contact your administrator if the problem persists.',
         };
     }
   };
@@ -57,7 +57,7 @@ function AuthErrorContent() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
           </div>
-          
+
           <h1 className="text-3xl font-bold text-foreground mb-3">
             {errorInfo.title}
           </h1>
@@ -67,7 +67,7 @@ function AuthErrorContent() {
           <p className="text-foreground-secondary mb-4">
             {errorInfo.message}
           </p>
-          
+
           <p className="text-sm text-foreground-tertiary mb-6">
             {errorInfo.details}
           </p>
@@ -94,7 +94,7 @@ function AuthErrorContent() {
 
           <div className="flex gap-3">
             <button
-              onClick={() => signIn("oidc", { callbackUrl: "/" })}
+              onClick={() => signIn('oidc', { callbackUrl: '/' })}
               className="flex-1 border border-border bg-background-elevated hover:bg-sidebar-hover text-foreground font-medium py-2.5 px-3 rounded-xl transition-colors"
             >
               Try Different Account

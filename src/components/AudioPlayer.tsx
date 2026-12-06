@@ -65,7 +65,7 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
       }
     };
     const handleEnded = () => setIsPlaying(false);
-    
+
     // Update artwork when playback starts (important for iOS)
     const handlePlay = () => {
       setIsPlaying(true);
@@ -244,29 +244,29 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
 
   const handlePlayerMove = useCallback((clientX: number) => {
     if (!progressBarRef.current || !audioDuration) return;
-    
+
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
     }
-    
+
     rafRef.current = requestAnimationFrame(() => {
       if (!progressBarRef.current || !progressBarFillRef.current) return;
-      
+
       const progressBarElement = progressBarRef.current.querySelector('div') as HTMLElement;
       if (!progressBarElement) return;
-      
+
       const barRect = progressBarElement.getBoundingClientRect();
       const x = clientX - barRect.left;
-      
+
       if (x >= 0 && x <= barRect.width) {
         const percentage = x / barRect.width;
         const time = percentage * audioDuration;
-        
+
         lastValidDragTimeRef.current = time;
         hasBeenWithinBoundsRef.current = true;
-        
+
         progressBarFillRef.current.style.width = `${percentage * 100}%`;
-        
+
         setLastValidDragTime(time);
         setTooltipPosition(x);
       }
@@ -279,20 +279,20 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
   }, [handlePlayerMove]);
 
   const handleStartDragRef = useRef<((clientX: number) => void) | undefined>(undefined);
-  
+
   const handleStartDrag = useCallback((clientX: number) => {
     if (!audioDuration || !progressBarRef.current) return;
-    
+
     setIsDragging(true);
     isDraggingRef.current = true;
     const progressBarElement = progressBarRef.current.querySelector('div') as HTMLElement;
     if (!progressBarElement) return;
-    
+
     const barRect = progressBarElement.getBoundingClientRect();
     const x = clientX - barRect.left;
-    
+
     hasBeenWithinBoundsRef.current = false;
-    
+
     if (x >= 0 && x <= barRect.width) {
       const percentage = x / barRect.width;
       const time = percentage * audioDuration;
@@ -304,11 +304,11 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
       const clampedX = Math.max(0, Math.min(barRect.width, x));
       setTooltipPosition(clampedX);
     }
-    
+
     document.body.style.userSelect = 'none';
     document.body.style.cursor = 'grabbing';
     document.body.style.touchAction = 'none';
-    
+
     window.addEventListener('mousemove', handlePlayerMouseMove);
     if (handlePlayerTouchMoveRef.current) {
       window.addEventListener('touchmove', handlePlayerTouchMoveRef.current, { passive: false });
@@ -321,37 +321,37 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
       window.addEventListener('touchcancel', handlePlayerTouchEndRef.current);
     }
   }, [audioDuration, currentTime, handlePlayerMouseMove]);
-  
+
   useLayoutEffect(() => {
     handleStartDragRef.current = handleStartDrag;
   }, [handleStartDrag]);
-  
+
   const handlePlayerTouchMoveRef = useRef<((e: TouchEvent) => void) | undefined>(undefined);
 
   const handlePlayerTouchMove = useCallback((e: TouchEvent) => {
     e.preventDefault();
-    
+
     // If dragging hasn't started yet but we have movement, start dragging
     if (!isDraggingRef.current && playerTouchStartRef.current && e.touches.length > 0) {
       const touch = e.touches[0];
       const start = playerTouchStartRef.current;
       const deltaX = Math.abs(touch.clientX - start.x);
       const deltaY = Math.abs(touch.clientY - start.y);
-      
+
       // If moved more than 5px, start dragging
       if ((deltaX > 5 || deltaY > 5) && handleStartDragRef.current) {
         handleStartDragRef.current(touch.clientX);
       }
     }
-    
+
     if (e.touches.length > 0 && isDraggingRef.current) {
       handlePlayerMove(e.touches[0].clientX);
     }
   }, [handlePlayerMove]);
-  
+
   useLayoutEffect(() => {
     // Refs are mutable by design - this is a valid pattern for storing callback functions
-     
+
     handlePlayerTouchMoveRef.current = handlePlayerTouchMove;
   }, [handlePlayerTouchMove]);
 
@@ -362,14 +362,14 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
   const handleEndDrag = useCallback(() => {
     const handleEndDragFn = handleEndDragRef.current;
     if (!handleEndDragFn) return;
-    
+
     document.body.style.userSelect = '';
     document.body.style.cursor = '';
     document.body.style.touchAction = '';
-    
+
     const audio = audioRef.current;
     const wasDragging = isDraggingRef.current;
-    
+
     // If we weren't dragging but had a touch start, it might have been a cancelled tap
     if (!wasDragging) {
       playerTouchStartRef.current = null;
@@ -380,41 +380,41 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
       window.removeEventListener('touchcancel', handleEndDragFn);
       return;
     }
-    
+
     if (!audio) {
       setIsDragging(false);
       isDraggingRef.current = false;
       playerTouchStartRef.current = null;
       return;
     }
-    
+
     const hasBeenWithinBounds = hasBeenWithinBoundsRef.current;
     const lastValidDragTime = lastValidDragTimeRef.current;
-    
+
     let finalTime: number;
     if (hasBeenWithinBounds && lastValidDragTime > 0) {
       finalTime = lastValidDragTime;
     } else {
       finalTime = audio.currentTime;
     }
-    
+
     audio.currentTime = finalTime;
     setCurrentTime(finalTime);
-    
+
     if (progressBarFillRef.current && audioDuration > 0) {
       const percentage = (finalTime / audioDuration) * 100;
       progressBarFillRef.current.style.width = `${percentage}%`;
     }
-    
+
     setIsDragging(false);
     isDraggingRef.current = false;
     playerTouchStartRef.current = null;
-    
+
     if (rafRef.current) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    
+
     window.removeEventListener('mousemove', handlePlayerMouseMove);
     window.removeEventListener('mouseup', handleEndDragFn);
     if (handlePlayerTouchMoveRef.current) {
@@ -427,28 +427,27 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
   useLayoutEffect(() => {
     // Refs are mutable by design - this is a valid pattern for storing callback functions
     handleEndDragRef.current = handleEndDrag;
-     
+
     handlePlayerMouseUpRef.current = handleEndDrag;
-     
+
     handlePlayerTouchEndRef.current = handleEndDrag;
   }, [handleEndDrag]);
 
-
   const handlePlayerMouseDown = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).closest('button')) return;
-    
+
     e.preventDefault();
     handleStartDrag(e.clientX);
   };
 
   const handlePlayerTouchStart = (e: React.TouchEvent) => {
     if ((e.target as HTMLElement).closest('button')) return;
-    
+
     if (e.touches.length > 0) {
       const touch = e.touches[0];
       const target = e.target;
       const isProgressBar = (target as HTMLElement).closest('[class*="progress"]') !== null;
-      
+
       // Store touch start info to detect if it's a tap or drag
       playerTouchStartRef.current = {
         x: touch.clientX,
@@ -456,11 +455,11 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
         time: Date.now(),
         target: target,
       };
-      
+
       // Always prevent default to avoid scrolling, and attach touch move handler
       e.preventDefault();
       document.body.style.touchAction = 'none';
-      
+
       // If it's not on the progress bar, start dragging immediately
       // Otherwise, wait for movement in touchmove handler
       if (!isProgressBar) {
@@ -480,18 +479,18 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
 
   const handleProgressClick = (clientX: number) => {
     if (isDragging) return;
-    
+
     const audio = audioRef.current;
     if (!audio || !audioDuration || !progressBarRef.current) return;
 
     const progressBarElement = progressBarRef.current.querySelector('div') as HTMLElement;
     if (!progressBarElement) return;
-    
+
     const barRect = progressBarElement.getBoundingClientRect();
     const x = clientX - barRect.left;
     const percentage = Math.max(0, Math.min(1, x / barRect.width));
     const newTime = percentage * audioDuration;
-    
+
     audio.currentTime = newTime;
     setCurrentTime(newTime);
   };
@@ -514,7 +513,7 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
 
   const handleProgressTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
-    
+
     const touchStart = progressBarTouchStartRef.current;
     if (!touchStart || e.changedTouches.length === 0) {
       progressBarTouchStartRef.current = null;
@@ -531,11 +530,11 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
       e.stopPropagation();
       handleProgressClick(touch.clientX);
     }
-    
+
     progressBarTouchStartRef.current = null;
   };
 
-  const progressPercentage = audioDuration > 0 
+  const progressPercentage = audioDuration > 0
     ? (isDragging ? (lastValidDragTime / audioDuration) * 100 : (currentTime / audioDuration) * 100)
     : 0;
 
@@ -553,7 +552,7 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
           }
         }
       };
-      
+
       win.__audioCurrentTime = () => {
         return isDragging ? lastValidDragTimeRef.current : currentTime;
       };
@@ -584,19 +583,19 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
       }
 
       const artworkUrl = artwork || '/apple-icon.png';
-      
+
       try {
         // For iOS, we need to fetch the image and convert it to a blob URL
         // This avoids CORS issues and ensures the image is accessible
         const response = await fetch(artworkUrl);
         if (!response.ok) throw new Error('Failed to fetch artwork');
-        
+
         const blob = await response.blob();
         if (cancelled) return;
-        
+
         blobUrl = URL.createObjectURL(blob);
         artworkBlobUrlRef.current = blobUrl;
-        
+
         // Update metadata with blob URL
         navigator.mediaSession.metadata = new MediaMetadata({
           title: title,
@@ -726,7 +725,7 @@ export default function AudioPlayer({ recordingUrl, title = 'The Bhakti Vault', 
                   style={{ width: `${progressPercentage}%` }}
                 />
               </div>
-              
+
               {/* Tooltip */}
               {isDragging && (
                 <div

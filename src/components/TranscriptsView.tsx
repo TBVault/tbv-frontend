@@ -34,7 +34,7 @@ function Pagination({ currentPage, totalPages, onPageChange }: {
   onPageChange: (page: number) => void;
 }) {
   const [inputPage, setInputPage] = useState('');
-  
+
   const handlePageInput = (e: React.FormEvent) => {
     e.preventDefault();
     const pageNum = parseInt(inputPage, 10);
@@ -43,11 +43,11 @@ function Pagination({ currentPage, totalPages, onPageChange }: {
       setInputPage('');
     }
   };
-  
+
   const displayItems: (number | string)[] = [];
-  
+
   displayItems.push(1);
-  
+
   if (totalPages <= 7) {
     for (let i = 2; i <= totalPages; i++) {
       displayItems.push(i);
@@ -347,8 +347,8 @@ export default function TranscriptsView({ transcripts, searchResults, chunkResul
           <div className="mt-4 flex items-center gap-3 text-sm text-foreground-secondary">
             <span>
               <strong className="text-foreground">
-                {(searchMode === 'metadata' ? totalCount : chunkTotalCount) !== undefined 
-                  ? (searchMode === 'metadata' ? totalCount : chunkTotalCount)!.toLocaleString() 
+                {(searchMode === 'metadata' ? totalCount : chunkTotalCount) !== undefined
+                  ? (searchMode === 'metadata' ? totalCount : chunkTotalCount)!.toLocaleString()
                   : '0'}
               </strong> {(searchMode === 'metadata' ? totalCount : chunkTotalCount) === 1 ? 'result' : 'results'} for: <strong className="text-foreground">&quot;{searchQuery}&quot;</strong>
             </span>
@@ -381,23 +381,23 @@ export default function TranscriptsView({ transcripts, searchResults, chunkResul
               onClick={handleCardClick}
               draggable={false}
               className={`bg-background-elevated rounded-xl border border-border p-5 hover:border-primary-500/50 transition-all select-text ${
-                viewMode === 'grid' 
-                  ? 'flex flex-col' 
+                viewMode === 'grid'
+                  ? 'flex flex-col'
                   : 'flex items-start gap-6'
               }`}
             >
               <div className={viewMode === 'row' ? 'flex-1' : 'w-full'}>
-                <h2 
-                  className={`font-semibold text-foreground mb-2 ${viewMode === 'grid' ? 'text-lg line-clamp-2' : 'text-xl'}`} 
-                  dangerouslySetInnerHTML={{ 
-                    __html: result.semantic_title_highlight || result.title_highlight || result.semantic_title || result.title 
+                <h2
+                  className={`font-semibold text-foreground mb-2 ${viewMode === 'grid' ? 'text-lg line-clamp-2' : 'text-xl'}`}
+                  dangerouslySetInnerHTML={{
+                    __html: result.semantic_title_highlight || result.title_highlight || result.semantic_title || result.title
                   }}
                 />
                 {(result.summary_highlight || result.summary) && (
-                  <div 
+                  <div
                     className={`text-foreground-secondary ${viewMode === 'grid' ? 'text-sm line-clamp-3' : 'text-sm line-clamp-2'}`}
-                    dangerouslySetInnerHTML={{ 
-                      __html: result.summary_highlight || result.summary || '' 
+                    dangerouslySetInnerHTML={{
+                      __html: result.summary_highlight || result.summary || ''
                     }}
                   />
                 )}
@@ -422,8 +422,8 @@ export default function TranscriptsView({ transcripts, searchResults, chunkResul
               onClick={handleCardClick}
               draggable={false}
               className={`bg-background-elevated rounded-xl border border-border p-5 hover:border-primary-500/50 transition-all select-text ${
-                viewMode === 'grid' 
-                  ? 'flex flex-col' 
+                viewMode === 'grid'
+                  ? 'flex flex-col'
                   : 'flex items-start gap-6'
               }`}
             >
@@ -460,8 +460,8 @@ export default function TranscriptsView({ transcripts, searchResults, chunkResul
               onClick={handleCardClick}
               draggable={false}
               className={`bg-background-elevated rounded-xl border border-border p-5 hover:border-primary-500/50 transition-all select-text ${
-                viewMode === 'grid' 
-                  ? 'flex flex-col' 
+                viewMode === 'grid'
+                  ? 'flex flex-col'
                   : 'flex items-start gap-6'
               }`}
             >

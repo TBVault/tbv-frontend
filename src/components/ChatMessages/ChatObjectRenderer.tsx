@@ -1,4 +1,4 @@
-import type { 
+import type {
   ChatObject,
   TranscriptCitation,
   WebSearchCitation,
@@ -7,13 +7,13 @@ import type {
 import type { CitationMetadata } from './types';
 import { TranscriptPreviewPopover } from './TranscriptPreviewPopover';
 
-export function ChatObjectRenderer({ 
-  chatObject, 
+export function ChatObjectRenderer({
+  chatObject,
   citationMap,
   transcriptTitles,
   webTitles,
   transcriptData,
-}: { 
+}: {
   chatObject: ChatObject;
   citationMap: Map<string, CitationMetadata>;
   transcriptTitles: Map<string, string>;
@@ -39,7 +39,7 @@ export function ChatObjectRenderer({
     const truncatedTitleDesktop = title.length > 20 ? title.substring(0, 20) + '...' : title;
     const transcript = transcriptData?.get(citation.transcript_id);
     const isLoading = !transcript && transcriptData !== undefined;
-    
+
     const pillContent = (
       <span
         className="inline-flex items-center gap-1 px-2 py-1 bg-primary-500/20 hover:bg-primary-500/30 text-primary-400 rounded-full text-sm font-medium transition-colors cursor-pointer select-none"
@@ -54,7 +54,7 @@ export function ChatObjectRenderer({
         <span className="text-xs hidden sm:inline">{truncatedTitleDesktop}</span>
       </span>
     );
-    
+
     return (
       <TranscriptPreviewPopover
         citation={citation}
@@ -76,7 +76,7 @@ export function ChatObjectRenderer({
     const displayText = title || new URL(citation.url).hostname.replace('www.', '');
     const truncatedTextMobile = displayText.length > 8 ? displayText.substring(0, 8) + '...' : displayText;
     const truncatedTextDesktop = displayText.length > 20 ? displayText.substring(0, 20) + '...' : displayText;
-    
+
     return (
       <a
         href={citation.url}

@@ -8,7 +8,7 @@ export default function ChatLoading() {
       <div className="flex-shrink-0 border-b border-border px-4 py-3 lg:px-6 flex items-center gap-3 min-h-[56px]">
         {/* Mobile menu button placeholder */}
         <div className="lg:hidden w-6 h-6 rounded bg-foreground-muted/10 animate-pulse" />
-        
+
         {/* Title */}
         <Skeleton className="h-6 w-32" />
       </div>
@@ -19,10 +19,10 @@ export default function ChatLoading() {
           <div className="text-center max-w-md w-full flex flex-col items-center">
             {/* Icon */}
             <Skeleton className="w-16 h-16 rounded-2xl mb-6" />
-            
+
             {/* Title */}
             <Skeleton className="h-8 w-64 mb-2" />
-            
+
             {/* Subtitle */}
             <Skeleton className="h-4 w-full max-w-sm" />
           </div>

@@ -29,20 +29,20 @@ export default function TrackBrowsingHistory({ transcriptId }: TrackBrowsingHist
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const history = [...(result as any).data] as BrowsingHistory[];
           const currentItemIndex = history.findIndex((item) => item.transcript_id === transcriptId);
-          
+
           if (currentItemIndex !== -1) {
             // Optimistically update the timestamp to ensure it moves to top
             // Use current time, but make sure it's at least slightly newer than the newest existing item
             // to avoid sorting collisions if multiple interactions happen quickly
             const now = Math.floor(Date.now() / 1000);
             const newestTime = history.reduce((max, item) => Math.max(max, item.last_accessed_on), 0);
-            
+
             history[currentItemIndex] = {
               ...history[currentItemIndex],
               last_accessed_on: Math.max(now, newestTime + 1)
             };
           }
-          
+
           updateBrowsingHistory(history);
         }
       })

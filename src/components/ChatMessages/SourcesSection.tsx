@@ -5,11 +5,11 @@ import Link from 'next/link';
 import type { TranscriptCitation, WebSearchCitation } from '@/api/generated/schemas';
 import type { CitationMetadata } from './types';
 
-export function SourcesSection({ 
+export function SourcesSection({
   citations,
   transcriptTitles,
   webTitles
-}: { 
+}: {
   citations: CitationMetadata[];
   transcriptTitles: Map<string, string>;
   webTitles: Map<string, string>;
@@ -36,7 +36,7 @@ export function SourcesSection({
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
-      
+
       {isExpanded && (
         <div className="flex flex-col gap-2">
           {citations.map((metadata) => {

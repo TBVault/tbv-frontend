@@ -1,5 +1,5 @@
-import type { 
-  ChatSessionMessage, 
+import type {
+  ChatSessionMessage,
   TranscriptCitation,
   WebSearchCitation,
   Transcript,
@@ -28,4 +28,3 @@ export interface CitationMetadata {
   number: number;
   title?: string;
 }
-

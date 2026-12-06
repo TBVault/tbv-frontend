@@ -30,7 +30,7 @@ export function SidebarProvider({ children, initialBrowsingHistory = [], initial
   const [chatSessions, setChatSessions] = useState<ChatSession[]>(initialChatSessions);
 
   const toggleSidebar = () => setIsCollapsed(prev => !prev);
-  
+
   const refreshBrowsingHistory = useCallback(async () => {
     try {
       const result = await getBrowsingHistory();
@@ -56,9 +56,9 @@ export function SidebarProvider({ children, initialBrowsingHistory = [], initial
   }, []);
 
   return (
-    <SidebarContext.Provider value={{ 
-      isCollapsed, 
-      setIsCollapsed, 
+    <SidebarContext.Provider value={{
+      isCollapsed,
+      setIsCollapsed,
       toggleSidebar,
       browsingHistory,
       refreshBrowsingHistory,

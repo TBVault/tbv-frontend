@@ -36,23 +36,23 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
-      
+
       if (hash.startsWith('#chunk-')) {
         const chunkIndex = parseInt(hash.replace('#chunk-', ''), 10);
-        
+
         if (!isNaN(chunkIndex) && chunkIndex >= 0 && chunkIndex < content.length) {
           const chunkStartTime = content[chunkIndex].start;
-          
+
           const trySeek = (attempt = 0, maxAttempts = 10) => {
             const audioSeekTo = (window as WindowWithAudio).__audioSeekTo;
-            
+
             if (audioSeekTo) {
               audioSeekTo(chunkStartTime, false);
             } else if (attempt < maxAttempts - 1) {
               setTimeout(() => trySeek(attempt + 1, maxAttempts), 100);
             }
           };
-          
+
           trySeek();
 
           // Scroll to the element
@@ -61,21 +61,21 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
 
             if (chunkElement) {
               const scrollContainer = document.querySelector('main');
-              
+
               if (scrollContainer) {
                 const headerHeight = 78;
                 const playerHeight = 160; // Approximate height of fixed audio player + buffer
-                
+
                 const chunkHeight = chunkElement.offsetHeight;
                 const viewportHeight = scrollContainer.clientHeight - headerHeight - playerHeight;
-                
+
                 const elementRect = chunkElement.getBoundingClientRect();
                 const containerRect = scrollContainer.getBoundingClientRect();
                 const relativeTop = elementRect.top - containerRect.top;
-                
+
                 const offset = headerHeight + (chunkHeight > viewportHeight ? 0 : (viewportHeight - chunkHeight) / 2);
                 const scrollTo = scrollContainer.scrollTop + relativeTop - offset;
-                
+
                 scrollContainer.scrollTo({
                   top: scrollTo,
                   behavior: 'smooth',
@@ -85,7 +85,7 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
                 const headerHeight = 78;
                 const offset = headerHeight;
                 const elementTop = chunkElement.getBoundingClientRect().top + window.pageYOffset;
-                
+
                 window.scrollTo({
                   top: elementTop - offset,
                   behavior: 'smooth',
@@ -109,15 +109,15 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
     if (showTimestamps) {
       return chunks.map((chunk, index) => ({ group: [chunk], startIndex: index }));
     }
-    
+
     const groups: { group: TranscriptChunk[], startIndex: number }[] = [];
     let currentGroup: TranscriptChunk[] = [];
     let currentSpeaker: string | null = null;
     let groupStartIndex = 0;
-    
+
     chunks.forEach((chunk, index) => {
       const speaker = chunk.speaker?.trim() || null;
-      
+
       if (speaker !== currentSpeaker) {
         if (currentGroup.length > 0) {
           groups.push({ group: currentGroup, startIndex: groupStartIndex });
@@ -129,11 +129,11 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
         currentGroup.push(chunk);
       }
     });
-    
+
     if (currentGroup.length > 0) {
       groups.push({ group: currentGroup, startIndex: groupStartIndex });
     }
-    
+
     return groups;
   };
 
@@ -145,48 +145,48 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
       const getCurrentTime = win.__audioCurrentTime;
       const getIsPlaying = win.__audioIsPlaying;
       if (!getCurrentTime || !getIsPlaying) return;
-      
+
       const currentTime = getCurrentTime();
       if (currentTime === undefined || currentTime === null) {
         setActiveChunkStart(null);
         return;
       }
-      
+
       let matchingChunkStart = -1;
       for (let i = 0; i < content.length; i++) {
         const chunk = content[i];
         const nextChunk = content[i + 1];
-        
+
         if (chunk.start <= currentTime && (!nextChunk || nextChunk.start > currentTime)) {
           matchingChunkStart = chunk.start;
           break;
         }
       }
-      
+
       if (matchingChunkStart !== -1) {
         setActiveChunkStart(matchingChunkStart);
-        
+
         if (showTimestamps && getIsPlaying() && matchingChunkStart !== lastScrolledTimeRef.current) {
           lastScrolledTimeRef.current = matchingChunkStart;
           const chunkElement = chunkRefs.current.get(matchingChunkStart);
-          
+
           if (chunkElement) {
             const scrollContainer = document.querySelector('main');
-            
+
             if (scrollContainer) {
               const headerHeight = 78;
               const playerHeight = 160; // Approximate height of fixed audio player + buffer
-              
+
               const chunkHeight = chunkElement.offsetHeight;
               const viewportHeight = scrollContainer.clientHeight - headerHeight - playerHeight;
-              
+
               const elementRect = chunkElement.getBoundingClientRect();
               const containerRect = scrollContainer.getBoundingClientRect();
               const relativeTop = elementRect.top - containerRect.top;
-              
+
               const offset = headerHeight + (chunkHeight > viewportHeight ? 0 : (viewportHeight - chunkHeight) / 2);
               const scrollTo = scrollContainer.scrollTop + relativeTop - offset;
-              
+
               scrollContainer.scrollTo({
                 top: scrollTo,
                 behavior: 'smooth',
@@ -196,7 +196,7 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
               const headerHeight = 78;
               const offset = headerHeight;
               const elementTop = chunkElement.getBoundingClientRect().top + window.pageYOffset;
-              
+
               window.scrollTo({
                 top: elementTop - offset,
                 behavior: 'smooth',
@@ -208,9 +208,9 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
         setActiveChunkStart(null);
       }
     };
-    
+
     const interval = setInterval(checkAndScroll, 200);
-    
+
     return () => clearInterval(interval);
   }, [content, showTimestamps]);
 
@@ -241,15 +241,15 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
           </button>
         </div>
       </div>
-      
+
       <div>
         {groupedChunks.map(({ group, startIndex }, groupIndex) => {
           const firstChunk = group[0];
           const hasSpeaker = firstChunk.speaker?.trim();
           const showSpeaker = !showTimestamps && hasSpeaker;
-          
+
           const isActive = group.some(chunk => chunk.start === activeChunkStart);
-          
+
           const handleSeekToTimestamp = () => {
             const win = window as unknown as WindowWithAudio;
             if (win.__audioSeekTo) {
@@ -266,7 +266,7 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
               // Check if taps are close enough (within 50px)
               const deltaX = Math.abs(touch.clientX - lastTap.x);
               const deltaY = Math.abs(touch.clientY - lastTap.y);
-              
+
               if (deltaX < 50 && deltaY < 50) {
                 e.preventDefault();
                 handleSeekToTimestamp();
@@ -283,7 +283,7 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
           };
 
           return (
-            <div 
+            <div
               key={groupIndex}
               id={`chunk-${startIndex}`}
               ref={(el) => {
@@ -296,8 +296,8 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
               onDoubleClick={handleSeekToTimestamp}
               onTouchStart={handleTouchStart}
               className={`group px-0 lg:px-6 py-4 transition-all duration-200 cursor-pointer border-l-4 border-t border-border ${
-                isActive 
-                  ? '' 
+                isActive
+                  ? ''
                   : 'border-l-transparent hover:bg-background-tertiary'
               }`}
               style={isActive ? { borderLeftColor: '#f97316' } : undefined}
@@ -325,10 +325,10 @@ export default function TranscriptContent({ content, duration }: TranscriptConte
                   </button>
                 )}
               </div>
-              
+
               <div className="text-foreground-secondary leading-relaxed space-y-2 px-4 lg:px-0">
                 {group.map((chunk, chunkIndex) => (
-                  <div 
+                  <div
                     key={chunkIndex}
                     id={chunkIndex > 0 ? `chunk-${startIndex + chunkIndex}` : undefined}
                   >

@@ -1,26 +1,26 @@
-import NextAuth from "next-auth";
-import type { NextAuthConfig, Session } from "next-auth";
-import { loginAuthLoginPost } from "@/api/generated/endpoints/default/default";
-import type { User } from "@/api/generated/schemas";
+import NextAuth from 'next-auth';
+import type { NextAuthConfig, Session } from 'next-auth';
+import { loginAuthLoginPost } from '@/api/generated/endpoints/default/default';
+import type { User } from '@/api/generated/schemas';
 
 export const authConfig = {
   providers: [
     {
-      id: "oidc",
-      name: "OpenID Connect",
-      type: "oidc",
+      id: 'oidc',
+      name: 'OpenID Connect',
+      type: 'oidc',
       issuer: process.env.OIDC_ISSUER,
       clientId: process.env.OIDC_CLIENT_ID,
       clientSecret: process.env.OIDC_CLIENT_SECRET,
       authorization: {
         params: {
-          scope: "openid profile email",
-          access_type: "offline", // Request refresh token from Google
-          prompt: "consent", // Force consent to ensure we get refresh token
+          scope: 'openid profile email',
+          access_type: 'offline', // Request refresh token from Google
+          prompt: 'consent', // Force consent to ensure we get refresh token
           // Note: Google only provides refresh token on first consent or when prompt=consent
         },
       },
-      checks: ["pkce", "state"]
+      checks: ['pkce', 'state']
     } as const,
   ],
   session: {
@@ -50,7 +50,7 @@ export const authConfig = {
           return isAuthorized;
         } catch (error) {
           // Reject sign-in if login endpoint fails
-          console.error("Login endpoint error:", error);
+          console.error('Login endpoint error:', error);
           return false;
         }
       }
@@ -85,7 +85,7 @@ export const authConfig = {
         } catch (error) {
           // This shouldn't happen since signIn already verified
           // But log error just in case
-          console.error("Unexpected login endpoint error in JWT callback:", error);
+          console.error('Unexpected login endpoint error in JWT callback:', error);
         }
       }
 
@@ -97,46 +97,46 @@ export const authConfig = {
       if (shouldRefresh && token.refreshToken) {
         try {
           // Refresh the token using the refresh token
-          const issuer = process.env.OIDC_ISSUER || "https://accounts.google.com";
-          
+          const issuer = process.env.OIDC_ISSUER || 'https://accounts.google.com';
+
           // Get token endpoint from discovery document
-          const discoveryUrl = issuer.endsWith('/') 
+          const discoveryUrl = issuer.endsWith('/')
             ? `${issuer}.well-known/openid-configuration`
             : `${issuer}/.well-known/openid-configuration`;
-          
+
           const discoveryResponse = await fetch(discoveryUrl);
           if (!discoveryResponse.ok) {
-            throw new Error("Failed to fetch discovery document");
+            throw new Error('Failed to fetch discovery document');
           }
-          
+
           const discovery = await discoveryResponse.json();
           const tokenUrl = discovery.token_endpoint;
 
           if (!tokenUrl) {
-            throw new Error("Token endpoint not found in discovery document");
+            throw new Error('Token endpoint not found in discovery document');
           }
 
           const response = await fetch(tokenUrl, {
-            method: "POST",
+            method: 'POST',
             headers: {
-              "Content-Type": "application/x-www-form-urlencoded",
+              'Content-Type': 'application/x-www-form-urlencoded',
             },
             body: new URLSearchParams({
               client_id: process.env.OIDC_CLIENT_ID!,
               client_secret: process.env.OIDC_CLIENT_SECRET!,
-              grant_type: "refresh_token",
+              grant_type: 'refresh_token',
               refresh_token: token.refreshToken as string,
             }),
           });
 
           if (response.ok) {
             const refreshedTokens = await response.json();
-            
+
             // Update tokens
             token.accessToken = refreshedTokens.access_token;
             token.idToken = refreshedTokens.id_token;
             token.expiresAt = Date.now() + (refreshedTokens.expires_in || 3600) * 1000;
-            
+
             // Update refresh token if a new one is provided
             if (refreshedTokens.refresh_token) {
               token.refreshToken = refreshedTokens.refresh_token;
@@ -158,17 +158,17 @@ export const authConfig = {
                 token.user = loginResponse.data.user;
               }
             } catch (error) {
-              console.error("Error re-authenticating with backend after token refresh:", error);
+              console.error('Error re-authenticating with backend after token refresh:', error);
             }
           } else {
             const errorText = await response.text();
-            console.error("Failed to refresh token:", errorText);
+            console.error('Failed to refresh token:', errorText);
             // Token refresh failed - user will need to sign in again
-            return { ...token, error: "RefreshAccessTokenError" };
+            return { ...token, error: 'RefreshAccessTokenError' };
           }
         } catch (error) {
-          console.error("Error refreshing token:", error);
-          return { ...token, error: "RefreshAccessTokenError" };
+          console.error('Error refreshing token:', error);
+          return { ...token, error: 'RefreshAccessTokenError' };
         }
       }
 
@@ -176,13 +176,13 @@ export const authConfig = {
       if (account?.picture && typeof account.picture === 'string') {
         token.picture = account.picture;
       }
-      
+
       // Return existing tokens if account is not available (subsequent requests)
       return token;
     },
     async session({ session, token }) {
       // If token refresh failed, invalidate the session
-      if (token.error === "RefreshAccessTokenError") {
+      if (token.error === 'RefreshAccessTokenError') {
         return null as unknown as Session;
       }
 
@@ -215,9 +215,8 @@ export const authConfig = {
     },
   },
   pages: {
-    error: "/auth/error",
+    error: '/auth/error',
   },
 } satisfies NextAuthConfig;
 
 export const { handlers, auth, signIn, signOut } = NextAuth(authConfig);
-
